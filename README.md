@@ -41,51 +41,51 @@ koskosan/
 
 ```mermaid
 erDiagram
-    KOS ||--o{ KAMAR : memiliki
-    PENYEWA ||--o{ KONTRAK : membuat
-    KAMAR ||--o{ KONTRAK : dipakai_dalam
-    KONTRAK ||--o{ PEMBAYARAN : memiliki
+    KOS ||--o{ KAMAR : has
+    PENYEWA ||--o{ KONTRAK : creates
+    KAMAR ||--o{ KONTRAK : used_in
+    KONTRAK ||--o{ PEMBAYARAN : has
 
     KOS {
-        ObjectId _id
-        string nama_kos
-        string alamat
-        string deskripsi
+        ObjectId id PK
+        String nama_kos
+        String alamat
+        String deskripsi
     }
 
     KAMAR {
-        ObjectId _id
-        string nomor_kamar
-        string tipe
-        number harga
-        string status
-        ObjectId kosId
+        ObjectId id PK
+        ObjectId kosId FK
+        String nomor_kamar
+        String tipe
+        Number harga
+        String status
     }
 
     PENYEWA {
-        ObjectId _id
-        string nama
-        string no_hp
-        string email
-        string ktpId
+        ObjectId id PK
+        String nama
+        String no_hp
+        String email
+        String ktpId UK
     }
 
     KONTRAK {
-        ObjectId _id
-        ObjectId penyewaId
-        ObjectId kamarId
-        date tgl_masuk
-        date tgl_keluar
-        string status
+        ObjectId id PK
+        ObjectId penyewaId FK
+        ObjectId kamarId FK
+        Date tgl_masuk
+        Date tgl_keluar
+        String status
     }
 
     PEMBAYARAN {
-        ObjectId _id
-        ObjectId kontrakId
-        string bulan
-        number jumlah
-        date tgl_bayar
-        string status
+        ObjectId id PK
+        ObjectId kontrakId FK
+        String bulan
+        Number jumlah
+        Date tgl_bayar
+        String status
     }
 ```
 
@@ -95,29 +95,30 @@ erDiagram
 
 ```mermaid
 flowchart TD
-    Start([Start: npm start]) --> DBConn{Database Connection}
-    DBConn -- Fail --> Error[Print Error] --> EndFail([Exit])
-    DBConn -- Success --> MainMenu[Show Main Menu]
-    
-    MainMenu --> Pilihan{User Input}
-    
-    Pilihan -- "1" --> M1[Kos Menu]
-    Pilihan -- "2" --> M2[Kamar Menu]
-    Pilihan -- "3" --> M3[Penyewa Menu]
-    Pilihan -- "4" --> M4[Kontrak Menu]
-    Pilihan -- "5" --> M5[Pembayaran Menu]
-    
-    M1 --> CRUD[Select: Create/Read/Update/Delete]
-    M2 --> CRUD
-    M3 --> CRUD
-    M4 --> CRUD
-    M5 --> CRUD
-    
-    CRUD --> Execute[Execute Repository Query]
-    Execute --> MainMenu
-    
-    Pilihan -- "0" --> ExitMain[Exit Application]
-    ExitMain --> DBDisconnect[Disconnect Database] --> EndSuccess([Exit])
+    A([Start npm start]) --> B{Database Connection}
+    B -- Fail --> C[Print Error] --> D([Exit])
+    B -- Success --> E[Show Main Menu]
+
+    E --> F{User Input}
+
+    F -- 1 --> G[Kos Menu]
+    F -- 2 --> H[Kamar Menu]
+    F -- 3 --> I[Penyewa Menu]
+    F -- 4 --> J[Kontrak Menu]
+    F -- 5 --> K[Pembayaran Menu]
+
+    G --> L[Select CRUD Operation]
+    H --> L
+    I --> L
+    J --> L
+    K --> L
+
+    L --> M[Execute Repository Query]
+    M --> E
+
+    F -- 0 --> N[Exit Application]
+    N --> O[Disconnect Database]
+    O --> P([Exit])
 ```
 
 ---
