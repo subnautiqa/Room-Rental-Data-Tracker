@@ -1,0 +1,14 @@
+{
+  "name": "koskosan",
+  "version": "1.0.0",
+  "description": "Sistem Manajemen Kos-kosan - CLI App",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.0.0",
+    "mongoose": "^8.0.0"
+  }
+}
