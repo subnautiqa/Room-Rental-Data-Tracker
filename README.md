@@ -96,7 +96,7 @@ erDiagram
 ```mermaid
 flowchart TD
     Start([Start: npm start]) --> DBConn{Database Connection}
-    DBConn -- Fail --> Error[Print Error] --> End([Exit])
+    DBConn -- Fail --> Error[Print Error] --> EndFail([Exit])
     DBConn -- Success --> MainMenu[Show Main Menu]
     
     MainMenu --> Pilihan{User Input}
@@ -117,7 +117,7 @@ flowchart TD
     Execute --> MainMenu
     
     Pilihan -- "0" --> ExitMain[Exit Application]
-    ExitMain --> DBDisconnect[Disconnect Database] --> End
+    ExitMain --> DBDisconnect[Disconnect Database] --> EndSuccess([Exit])
 ```
 
 ---
