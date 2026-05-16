@@ -1,4 +1,4 @@
-# 🏠 Boarding House Data Tracker (CLI App)
+# 🏠 Room Rental Data Tracker (CLI App)
 
 A lightweight Command Line Interface (CLI) application for managing boarding house operations. Built with Node.js and MongoDB using the Repository Pattern for a clean, modular, and maintainable architecture.
 
