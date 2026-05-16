@@ -1,4 +1,8 @@
 # 🏠 Room Rental Data Tracker (CLI App)
+![NodeJS](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
+![CLI App](https://img.shields.io/badge/CLI-Terminal_App-0a0a0a?style=for-the-badge&logo=windows-terminal&logoColor=white)
+
 
 A lightweight Command Line Interface (CLI) application for managing boarding house operations. Built with Node.js and MongoDB using the Repository Pattern for a clean, modular, and maintainable architecture.
 
